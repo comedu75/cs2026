@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>인천 역사 탐방 프로젝트: 알고리즘으로 보는 과거와 미래</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .nav-item.active { border-bottom: 2px solid #ea580c; color: #ea580c; font-weight: 700; }
+        .historical-img { object-fit: cover; width: 100%; height: 260px; border-radius: 0.75rem; transition: transform 0.3s ease; }
+        .historical-img:hover { transform: scale(1.02); }
+        .algo-card { border-left-width: 4px; transition: all 0.2s ease; }
+        .algo-card:hover { transform: translateX(5px); box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+    </style>
+    <!-- Chosen Palette: Warm Neutrals & Earthy Historical Tones (Stone, Amber, Orange, Slate) -->
+    <!-- Application Structure Plan: 
+         Structure: Removed all Chart.js dependencies. Replaced graphs with "Logic Flow Cards" and "Interactive Fact Boards".
+         Why: To emphasize the "Historical Algorithm" (Cause -> Process -> Effect) favored by the teacher, making the content more textual and logical rather than purely statistical.
+         Flow: Dashboard -> 4 Storytelling Courses with Evidence Photos -> Logic-based Quiz. 
+    -->
+    <!-- Visualization & Content Choices:
+         1. Course 1 (Ganghwa): Replaced timeline chart with a vertical Logic-Gate style flow (Input: Conflict -> Output: Defense).
+         2. Course 2 (Open Port): Replaced bar chart with a "Comparison Terminal" showing port status before/after the treaty.
+         3. Course 3 (Chinatown): Replaced pie chart with a "Cultural Grid" showing the fusion of elements.
+         4. Course 4 (Wolmido): Replaced line chart with a "Strategic Success Console" showing the landing's impact.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="bg-stone-50 text-stone-800 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold text-stone-900 tracking-tight">🗺️ 인천 역사 탐방: <span class="text-orange-600">역사의 알고리즘</span></h1>
+            <nav class="hidden md:flex space-x-6 text-sm font-medium text-stone-500">
+                <button onclick="navTo('home')" class="nav-item hover:text-orange-600 transition" id="nav-home">홈</button>
+                <button onclick="navTo('course1')" class="nav-item hover:text-orange-600 transition" id="nav-course1">1. 강화도</button>
+                <button onclick="navTo('course2')" class="nav-item hover:text-orange-600 transition" id="nav-course2">2. 개항장</button>
+                <button onclick="navTo('course3')" class="nav-item hover:text-orange-600 transition" id="nav-course3">3. 차이나타운</button>
+                <button onclick="navTo('course4')" class="nav-item hover:text-orange-600 transition" id="nav-course4">4. 월미도</button>
+                <button onclick="navTo('quiz')" class="nav-item hover:text-orange-600 transition" id="nav-quiz">📝 퀴즈</button>
+            </nav>
+            <button onclick="toggleMobileMenu()" class="md:hidden text-2xl">≡</button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-stone-100 border-t border-stone-200 p-4">
+            <div class="flex flex-col space-y-3 text-stone-600 text-sm font-medium">
+                <button onclick="navTo('home'); toggleMobileMenu()">홈</button>
+                <button onclick="navTo('course1'); toggleMobileMenu()">1. 강화도 (수호)</button>
+                <button onclick="navTo('course2'); toggleMobileMenu()">2. 개항장 (변화)</button>
+                <button onclick="navTo('course3'); toggleMobileMenu()">3. 차이나타운 (융합)</button>
+                <button onclick="navTo('course4'); toggleMobileMenu()">4. 월미도 (반전)</button>
+                <button onclick="navTo('quiz'); toggleMobileMenu()">퀴즈 & 마무리</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl mx-auto w-full px-4 py-8 relative">
+        
+        <!-- SECTION: HOME -->
+        <section id="home" class="fade-in block">
+            <div class="text-center py-12 md:py-20 bg-white rounded-2xl shadow-sm border border-stone-100 mb-8 overflow-hidden relative">
+                <div class="absolute inset-0 opacity-10 pointer-events-none">
+                    <img src="https://github.com/comedu75/cs2026/blob/main/Incheon-Incheon-Landing-Operation-Memorial-Hall.jpg?raw=true" class="w-full h-full object-cover" alt="배경">
+                </div>
+                <div class="relative z-10 px-4">
+                    <div class="text-5xl mb-6">🏛️</div>
+                    <h2 class="text-3xl md:text-5xl font-bold text-stone-900 mb-6">인천: 역사가 설계한 알고리즘</h2>
+                    <p class="text-lg md:text-xl text-stone-600 max-w-3xl mx-auto leading-relaxed mb-10">
+                        그래프와 통계 너머의 <strong>'사건의 흐름'</strong>에 집중해 보세요.<br>
+                        인천의 각 장소가 우리 역사에서 어떤 논리적 역할을 수행했는지 탐험을 시작합니다.
+                    </p>
+                    <button onclick="navTo('course1')" class="px-10 py-4 bg-orange-600 text-white rounded-full font-bold shadow-lg hover:bg-orange-700 transition transform hover:scale-105">탐방 알고리즘 실행</button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div onclick="navTo('course1')" class="bg-white rounded-xl shadow-sm border border-stone-200 hover:shadow-md transition cursor-pointer overflow-hidden group">
+                    <div class="h-32 bg-red-50 flex items-center justify-center overflow-hidden">
+                        <img src="https://itour.incheon.go.kr/common/img/thumb_img.do?cotId=ITA25012215244404772&type=S" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="강화">
+                    </div>
+                    <div class="p-4 text-center">
+                        <div class="text-red-600 text-[10px] font-black mb-1">MODULE 01</div>
+                        <h3 class="text-lg font-bold">🛡️ 강화도 (수호)</h3>
+                    </div>
+                </div>
+                <div onclick="navTo('course2')" class="bg-white rounded-xl shadow-sm border border-stone-200 hover:shadow-md transition cursor-pointer overflow-hidden group">
+                    <div class="h-32 bg-blue-50 flex items-center justify-center overflow-hidden">
+                        <img src="https://itour.incheon.go.kr/common/img/thumb_img.do?cotId=ITA11051809224424367&type=S" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="개항장">
+                    </div>
+                    <div class="p-4 text-center">
+                        <div class="text-blue-600 text-[10px] font-black mb-1">MODULE 02</div>
+                        <h3 class="text-lg font-bold">⚓ 개항장 (변화)</h3>
+                    </div>
+                </div>
+                <div onclick="navTo('course3')" class="bg-white rounded-xl shadow-sm border border-stone-200 hover:shadow-md transition cursor-pointer overflow-hidden group">
+                    <div class="h-32 bg-amber-50 flex items-center justify-center overflow-hidden">
+                        <img src="https://itour.incheon.go.kr/common/img/thumb_img.do?cotId=ITA11051717585093787&type=S" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="차이나타운">
+                    </div>
+                    <div class="p-4 text-center">
+                        <div class="text-amber-600 text-[10px] font-black mb-1">MODULE 03</div>
+                        <h3 class="text-lg font-bold">🥟 차이나타운 (융합)</h3>
+                    </div>
+                </div>
+                <div onclick="navTo('course4')" class="bg-white rounded-xl shadow-sm border border-stone-200 hover:shadow-md transition cursor-pointer overflow-hidden group">
+                    <div class="h-32 bg-green-50 flex items-center justify-center overflow-hidden">
+                        <img src="https://github.com/comedu75/cs2026/blob/main/Incheon-Incheon-Landing-Operation-Memorial-Hall.jpg?raw=true" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="기념관">
+                    </div>
+                    <div class="p-4 text-center">
+                        <div class="text-green-600 text-[10px] font-black mb-1">MODULE 04</div>
+                        <h3 class="text-lg font-bold">🚀 월미도 (반전)</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: COURSE 1 (GANGHWADO) -->
+        <section id="course1" class="fade-in hidden">
+            <div class="mb-8 border-b border-stone-200 pb-4">
+                <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full font-bold">수호 알고리즘</span>
+                <h2 class="text-3xl font-bold mt-2 text-stone-900">🛡️ 코스 1: 강화도, 전쟁의 상흔과 수호</h2>
+                <p class="text-stone-600 mt-2 leading-relaxed">
+                    강화도는 외세의 침략에 맞서 나라를 지켜낸 최전방 보루였습니다. <strong>초지진</strong>의 성벽에 남은 포탄 자국은 그날의 치열함을 증언합니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <div class="bg-white p-2 rounded-xl shadow-md border border-stone-100">
+                        <img src="https://itour.incheon.go.kr/common/img/thumb_img.do?cotId=ITA25012215244404772&type=S" class="historical-img" alt="초지진">
+                        <div class="p-4">
+                            <h4 class="font-bold text-stone-800">강화 초지진 (사적 제225호)</h4>
+                            <p class="text-xs text-stone-500 mt-1">신미양요(1871) 당시 미군 함대와 맞서 싸운 현장</p>
+                        </div>
+                    </div>
+                    <div class="bg-amber-50 p-5 rounded-xl border border-amber-200">
+                        <h4 class="font-bold text-amber-900 mb-2">📸 증거 찾기: 소나무의 상처</h4>
+                        <p class="text-xs text-amber-800 leading-relaxed">
+                            초지진 성벽 옆 소나무에는 150여 년 전 미군 함대의 포탄에 맞은 흔적이 그대로 남아있습니다. 이는 역사가 기록이 아닌 '실재'임을 보여줍니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Logic Flow (Replacing Graph) -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold text-stone-500 uppercase tracking-widest mb-2">Invasion Logic Flow</h4>
+                    <div class="algo-card bg-white p-4 rounded-lg border-l-red-500 shadow-sm">
+                        <div class="text-[10px] text-red-500 font-bold mb-1">INPUT (원인)</div>
+                        <p class="text-sm font-bold">천주교 박해 & 제너럴 셔먼호 사건</p>
+                        <p class="text-xs text-stone-500 mt-1">프랑스와 미국이 교역 요구와 책임을 묻기 위해 침입</p>
+                    </div>
+                    <div class="flex justify-center text-stone-300">↓</div>
+                    <div class="algo-card bg-white p-4 rounded-lg border-l-stone-800 shadow-sm">
+                        <div class="text-[10px] text-stone-800 font-bold mb-1">PROCESS (과정)</div>
+                        <p class="text-sm font-bold">초지진 & 광성보 격전</p>
+                        <p class="text-xs text-stone-500 mt-1">어재연 장군 등 조선군이 압도적 화력 차이에도 끝까지 항전</p>
+                    </div>
+                    <div class="flex justify-center text-stone-300">↓</div>
+                    <div class="algo-card bg-stone-800 p-4 rounded-lg border-l-stone-500 text-white shadow-sm">
+                        <div class="text-[10px] text-stone-400 font-bold mb-1">OUTPUT (결과)</div>
+                        <p class="text-sm font-bold">쇄국 정책의 강화 (문을 닫다)</p>
+                        <p class="text-xs text-stone-400 mt-1">서양 세력에 대한 경계심 고조 및 통상 거부 정책 심화</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 flex justify-end">
+                <button onclick="navTo('course2')" class="px-6 py-2 bg-stone-900 text-white rounded-lg hover:bg-stone-800 shadow transition">다음 코스 체험하기 →</button>
+            </div>
+        </section>
+
+        <!-- SECTION: COURSE 2 (OPEN PORT) -->
+        <section id="course2" class="fade-in hidden">
+            <div class="mb-8 border-b border-stone-200 pb-4">
+                <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full font-bold">변화 알고리즘</span>
+                <h2 class="text-3xl font-bold mt-2 text-stone-900">⚓ 코스 2: 개항장, 근대 문명이 입력되다</h2>
+                <p class="text-stone-600 mt-2 leading-relaxed">
+                    1883년, 굳게 닫혔던 문이 열렸습니다. 인천은 단순한 항구를 넘어 근대 문물이 쏟아져 들어오는 <strong>'데이터 인터페이스'</strong>가 되었습니다.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="bg-white p-2 rounded-xl shadow-md border border-stone-100">
+                    <img src="https://itour.incheon.go.kr/common/img/thumb_img.do?cotId=ITA11051809224424367&type=S" class="historical-img" alt="개항장 거리">
+                    <div class="p-4">
+                        <h4 class="font-bold text-stone-800">인천 개항장 거리</h4>
+                        <p class="text-xs text-stone-500 mt-1">과거 일본 영사관, 은행 등이 밀집했던 근대 건축의 보고</p>
+                    </div>
+                </div>
+
+                <!-- Status Terminal (Replacing Graph) -->
+                <div class="bg-slate-900 rounded-xl p-6 text-white shadow-2xl overflow-hidden relative">
+                    <div class="absolute top-2 right-4 text-[10px] text-slate-500 font-mono">PORT_STATUS_v1.0</div>
+                    <h4 class="font-mono text-blue-400 mb-6 flex items-center gap-2">
+                        <span class="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></span>
+                        Status: Open Port (1883)
+                    </h4>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-slate-800 rounded flex items-center justify-center font-bold text-blue-400">1876</div>
+                            <div>
+                                <div class="text-sm font-bold">강화도 조약 체결</div>
+                                <div class="text-xs text-slate-400 mt-1">최초의 근대적·불평등 조약 발생</div>
+                            </div>
+                        </div>
+                        <div class="border-l border-dashed border-slate-700 ml-6 h-6"></div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-slate-800 rounded flex items-center justify-center font-bold text-blue-400">OPEN</div>
+                            <div>
+                                <div class="text-sm font-bold">3대 항구 강제 개항</div>
+                                <div class="text-xs text-slate-400 mt-1">부산, 원산, <span class="text-blue-400">인천</span></div>
+                            </div>
+                        </div>
+                        <div class="border-l border-dashed border-slate-700 ml-6 h-6"></div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-blue-600 rounded flex items-center justify-center font-bold text-white">MOD</div>
+                            <div>
+                                <div class="text-sm font-bold">근대적 시설 도입</div>
+                                <div class="text-xs text-slate-400 mt-1">철도(경인선), 전신, 우편 시스템 입력</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 flex justify-between">
+                <button onclick="navTo('course1')" class="px-6 py-2 bg-stone-200 text-stone-700 rounded-lg hover:bg-stone-300 transition">← 이전</button>
+                <button onclick="navTo('course3')" class="px-6 py-2 bg-stone-900 text-white rounded-lg hover:bg-stone-800 shadow transition">다음 →</button>
+            </div>
+        </section>
+
+        <!-- SECTION: COURSE 3 (CHINATOWN) -->
+        <section id="course3" class="fade-in hidden">
+            <div class="mb-8 border-b border-stone-200 pb-4">
+                <span class="bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded-full font-bold">융합 스토리텔링</span>
+                <h2 class="text-3xl font-bold mt-2 text-stone-900">🥟 코스 3: 차이나타운, 문화의 병렬 연결</h2>
+                <p class="text-stone-600 mt-2 leading-relaxed">
+                    개항과 함께 청나라 상인들이 모여 형성된 <strong>차이나타운</strong>은 서로 다른 문화가 하나의 도시에서 어떻게 융합되는지 보여주는 살아있는 예시입니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <div class="bg-white p-2 rounded-xl shadow-md border border-stone-100">
+                    <img src="https://itour.incheon.go.kr/common/img/thumb_img.do?cotId=ITA11051717585093787&type=S" class="historical-img" alt="차이나타운 패루">
+                    <div class="p-3 text-center">
+                        <p class="text-sm text-amber-700 font-bold">제1패루 (중화가)</p>
+                    </div>
+                </div>
+
+                <!-- Culture Grid (Replacing Graph) -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white p-5 rounded-xl border-t-4 border-t-red-500 shadow-sm">
+                        <div class="text-2xl mb-2">🍜</div>
+                        <h4 class="font-bold text-sm">음식 문화</h4>
+                        <p class="text-xs text-stone-500 mt-1">짜장면으로 대표되는 한·중 퓨전 문화의 탄생</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border-t-4 border-t-amber-500 shadow-sm">
+                        <div class="text-2xl mb-2">🏠</div>
+                        <h4 class="font-bold text-sm">건축 양식</h4>
+                        <p class="text-xs text-stone-500 mt-1">청국 조계지의 독특한 붉은색 건축물과 패루</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border-t-4 border-t-stone-800 shadow-sm">
+                        <div class="text-2xl mb-2">💰</div>
+                        <h4 class="font-bold text-sm">상업 활동</h4>
+                        <p class="text-xs text-stone-500 mt-1">청나라 상인들의 무역 거점으로 성장한 역사</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border-t-4 border-t-blue-500 shadow-sm">
+                        <div class="text-2xl mb-2">🌐</div>
+                        <h4 class="font-bold text-sm">문화 융합</h4>
+                        <p class="text-xs text-stone-500 mt-1">다양한 민족과 문화가 공존하는 개방적 터전</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 flex justify-between">
+                <button onclick="navTo('course2')" class="px-6 py-2 bg-stone-200 text-stone-700 rounded-lg">← 이전</button>
+                <button onclick="navTo('course4')" class="px-6 py-2 bg-stone-900 text-white rounded-lg">다음 →</button>
+            </div>
+        </section>
+
+        <!-- SECTION: COURSE 4 (WOLMIDO) -->
+        <section id="course4" class="fade-in hidden">
+            <div class="mb-8 border-b border-stone-200 pb-4">
+                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full font-bold">반전 알고리즘</span>
+                <h2 class="text-3xl font-bold mt-2 text-stone-900">🚀 코스 4: 월미도, 전세를 뒤집는 Reversal 함수</h2>
+                <p class="text-stone-600 mt-2 leading-relaxed">
+                    1950년 9월 15일, 절망적이던 전세는 <strong>인천상륙작전</strong>이라는 치밀한 설계로 단번에 뒤집혔습니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="space-y-4">
+                    <div class="bg-white p-2 rounded-xl shadow-md border border-stone-100">
+                        <img src="https://github.com/comedu75/cs2026/blob/main/Incheon-Incheon-Landing-Operation-Memorial-Hall.jpg?raw=true" class="historical-img" alt="기념관">
+                        <div class="p-4">
+                            <h4 class="font-bold text-stone-800">인천상륙작전 기념관</h4>
+                            <p class="text-xs text-stone-500 mt-1">반전의 드라마를 기록하고 희생을 기리는 공간</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-100 flex items-center gap-4">
+                        <img src="https://itour.incheon.go.kr/common/img/thumb_img.do?cotId=ITA11051714343132141&type=S" class="w-20 h-20 object-cover rounded-lg" alt="맥아더">
+                        <div>
+                            <h4 class="font-bold text-stone-800 text-sm">맥아더 장군</h4>
+                            <p class="text-[10px] text-stone-500 leading-tight">상륙작전의 총사령관</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategy Info (Replacing Graph) -->
+                <div class="bg-stone-100 rounded-xl p-6 border border-stone-200 shadow-inner">
+                    <h4 class="font-bold text-stone-700 mb-6 flex items-center gap-2">
+                        🛡️ 전략 분석 리포트: Operation Chromite
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-l-red-400">
+                            <div class="text-[10px] text-red-400 font-bold">CONDITION: CRISIS</div>
+                            <p class="text-sm font-bold">낙동강 최후 방어선까지 후퇴</p>
+                            <p class="text-xs text-stone-500 mt-1">패배 직전의 국가적 위기 상황</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-l-green-400">
+                            <div class="text-[10px] text-green-400 font-bold">ACTION: LANDING</div>
+                            <p class="text-sm font-bold">월미도 상륙 및 보급로 차단</p>
+                            <p class="text-xs text-stone-500 mt-1">인천의 지형적 허점을 찌른 기습 작전</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-l-blue-400">
+                            <div class="text-[10px] text-blue-400 font-bold">RESULT: REVERSAL</div>
+                            <p class="text-sm font-bold">서울 수복 및 전세 완전 역전</p>
+                            <p class="text-xs text-stone-500 mt-1">패배의 가능성을 승리의 확신으로 바꾼 전환점</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 flex justify-between">
+                <button onclick="navTo('course3')" class="px-6 py-2 bg-stone-200 text-stone-700 rounded-lg transition">← 이전</button>
+                <button onclick="navTo('quiz')" class="px-10 py-3 bg-orange-600 text-white rounded-full shadow-lg font-bold animate-bounce hover:bg-orange-700">마지막 퀴즈 풀기!</button>
+            </div>
+        </section>
+
+        <!-- SECTION: QUIZ -->
+        <section id="quiz" class="fade-in hidden">
+            <div class="text-center mb-10">
+                <span class="text-5xl">🎓</span>
+                <h2 class="text-3xl font-bold mt-4 text-stone-900">도전! 인천 역사 마스터</h2>
+                <p class="text-stone-600 mt-2">우리가 함께 설계한 인천의 역사를 복습해볼까요?</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto space-y-4">
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-stone-200 flex items-center gap-5">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center text-2xl">🛡️</div>
+                    <div class="flex-grow">
+                        <p class="font-bold text-stone-800 text-sm mb-3">Q1. 신미양요 격전지이자 소나무에 포탄 흔적이 남은 곳은? (ㅊㅈㅈ)</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="q-choji" class="border p-2 rounded-lg w-full text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="정답">
+                            <button onclick="checkAnswer('q-choji', ['초지진'])" class="bg-stone-800 text-white px-5 rounded-lg text-sm transition hover:bg-stone-700 shrink-0">확인</button>
+                        </div>
+                        <p id="q-choji-feedback" class="text-[11px] mt-2 hidden"></p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-stone-200 flex items-center gap-5">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-2xl">🏛️</div>
+                    <div class="flex-grow">
+                        <p class="font-bold text-stone-800 text-sm mb-3">Q2. 상륙작전의 성공을 기록한 사진 속 'ㅇㅊㅅㄹㅈㅈㄱㄴㄱ'? </p>
+                        <div class="flex gap-2">
+                            <input type="text" id="q-mem" class="border p-2 rounded-lg w-full text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="정답">
+                            <button onclick="checkAnswer('q-mem', ['인천상륙작전기념관', '인천상륙작전 기념관'])" class="bg-stone-800 text-white px-5 rounded-lg text-sm transition hover:bg-stone-700 shrink-0">확인</button>
+                        </div>
+                        <p id="q-mem-feedback" class="text-[11px] mt-2 hidden"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <div class="p-6 bg-stone-100 rounded-2xl border-2 border-dashed border-stone-300 inline-block">
+                    <h4 class="font-bold text-stone-800 mb-2">🍎 선생님의 마지막 한 마디</h4>
+                    <p class="text-sm text-stone-600 leading-relaxed italic">
+                        "역사는 단순한 암기가 아닌, 원인과 결과가 얽힌 거대한 알고리즘입니다.<br>
+                        어려운 상황에서도 성실하게 자리를 지킨 조상들의 마음을 기억합시다."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-500 py-10 text-center text-xs">
+        <div class="max-w-6xl mx-auto px-4">
+            <p class="font-bold text-stone-300 mb-2 tracking-widest">INCHEON HISTORY PROJECT v2.0</p>
+            <p>정보-역사 융합 프로젝트 | 학생주도 체험 학습 자료</p>
+            <p class="mt-4 opacity-40">Photo: Incheon Tour Portal & Educational Archive</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Navigation Logic ---
+        function navTo(sectionId) {
+            document.querySelectorAll('main > section').forEach(el => { el.classList.add('hidden'); el.classList.remove('block'); });
+            const target = document.getElementById(sectionId);
+            target.classList.remove('hidden'); target.classList.add('block');
+            window.scrollTo(0, 0);
+
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            const navBtn = document.getElementById('nav-' + sectionId);
+            if(navBtn) navBtn.classList.add('active');
+        }
+
+        function toggleMobileMenu() { 
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden'); 
+        }
+
+        // --- Quiz Logic ---
+        function checkAnswer(id, answers) {
+            const input = document.getElementById(id).value.trim();
+            const feedback = document.getElementById(id + '-feedback');
+            feedback.classList.remove('hidden');
+            
+            const isCorrect = answers.includes(input);
+            if (isCorrect) {
+                feedback.textContent = "✅ 완벽합니다! 역사의 핵심을 파악했군요.";
+                feedback.className = "text-[11px] mt-2 font-bold text-green-600";
+            } else {
+                feedback.textContent = "❌ 아쉬워요. 사진과 텍스트 내용을 다시 한 번 꼼꼼히 읽어보세요.";
+                feedback.className = "text-[11px] mt-2 font-bold text-red-600";
+            }
+        }
+    </script>
+</body>
+</html>
